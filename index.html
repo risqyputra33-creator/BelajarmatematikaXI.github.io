@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Catatan belajar, rumus, contoh soal, kuis, dan simulasi ujian Matematika Kelas XI SMK Kurikulum Merdeka.">
+    <meta name="theme-color" content="#4338ca">
+    <meta name="author" content="Matematika Kelas XI">
+    <title>Matematika Kelas XI - Kurikulum Merdeka</title>
+    <link rel="canonical" href="https://matematika-xi.pages.dev/">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://matematika-xi.pages.dev/">
+    <meta property="og:title" content="Matematika Kelas XI - Kurikulum Merdeka">
+    <meta property="og:description" content="Modul belajar lengkap, kumpulan rumus KaTeX, contoh soal terbimbing, kuis interaktif, dan simulasi ujian Matematika Kelas XI SMK.">
+    <meta property="og:image" content="icons/icon-512.png">
+    <meta property="og:locale" content="id_ID">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Matematika Kelas XI - Kurikulum Merdeka">
+    <meta name="twitter:description" content="Modul belajar lengkap, kumpulan rumus KaTeX, contoh soal terbimbing, kuis interaktif, dan simulasi ujian Matematika Kelas XI SMK.">
+    <meta name="twitter:image" content="icons/icon-512.png">
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://matematika-xi.pages.dev/#website",
+          "url": "https://matematika-xi.pages.dev/",
+          "name": "Matematika Kelas XI",
+          "description": "Platform catatan belajar dan simulasi ujian Matematika Kelas XI Kurikulum Merdeka.",
+          "inLanguage": "id-ID"
+        },
+        {
+          "@type": "Course",
+          "@id": "https://matematika-xi.pages.dev/#course",
+          "name": "Matematika Kelas XI SMK Kurikulum Merdeka",
+          "description": "Materi 6 Bab: Matriks, Transformasi Geometri, Barisan & Deret, Limit Fungsi, Turunan Aljabar, dan Statistika Lanjut.",
+          "provider": {
+            "@type": "Organization",
+            "name": "Catatan Belajar Matematika"
+          },
+          "educationalLevel": "Sekolah Menengah Kejuruan (SMK) / SMA Kelas 11"
+        }
+      ]
+    }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="vendor/katex/katex.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <a href="#mainContent" class="skip-link">Lewati ke konten utama</a>
+
+    <!-- NAVBAR ATAS -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="brand" onclick="showPage('home')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPage('home');}" role="button" tabindex="0" aria-label="Kembali ke beranda Matematika Kelas XI">
+                <span class="brand-logo-wrap">
+                    <img src="logo.svg" alt="Logo Matematika Kelas XI" class="brand-logo-img">
+                </span>
+                <div class="brand-text">
+                    <h1><span class="brand-accent">Matematika</span> Kelas XI</h1>
+                    <p><span class="brand-dot" aria-hidden="true"></span>Kurikulum Merdeka</p>
+                </div>
+            </div>
+
+            <!-- Kolom Pencarian Materi & Rumus -->
+            <div class="nav-center-search">
+                <input type="text" id="searchInput" placeholder="Cari materi atau rumus..." aria-label="Cari materi atau rumus" autocomplete="off" role="combobox" aria-controls="searchResults" aria-expanded="false" oninput="handleSearch(this.value)" onkeydown="handleSearchKeydown(event)">
+                <div id="searchResults" class="search-results-dropdown hidden" role="listbox" aria-label="Hasil pencarian"></div>
+            </div>
+
+            <nav class="nav-menu-desktop">
+                <button onclick="showPage('home')">Beranda</button>
+
+                <div class="dropdown">
+                    <button class="dropbtn">Pilih Bab ▾</button>
+                    <div class="dropdown-content">
+                        <button onclick="selectFromDropdown(1, 1)">Bab 1: Matriks</button>
+                        <button onclick="selectFromDropdown(1, 2)">Bab 2: Transformasi Geometri</button>
+                        <button onclick="selectFromDropdown(1, 3)">Bab 3: Barisan & Deret</button>
+                        <button onclick="selectFromDropdown(2, 4)">Bab 4: Limit Fungsi Aljabar</button>
+                        <button onclick="selectFromDropdown(2, 5)">Bab 5: Turunan Fungsi Aljabar</button>
+                        <button onclick="selectFromDropdown(2, 6)">Bab 6: Statistika Lanjut</button>
+                    </div>
+                </div>
+
+                <button onclick="showPage('about')">About Me</button>
+                <button onclick="showPage('quiz')" class="btn-quiz-nav">Pusat Kuis & Ujian</button>
+                <button onclick="toggleDarkMode()" id="darkModeBtn" class="btn-icon-nav" title="Ubah Tema" aria-label="Ubah mode gelap atau terang">🌙</button>
+            </nav>
+
+            <button class="mobile-toggle" onclick="toggleMobileMenu()" aria-label="Buka menu navigasi" aria-controls="mobileMenu" aria-expanded="false">
+                <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                </svg>
+            </button>
+        </div>
+
+        <div id="mobileMenu" class="nav-menu-mobile hidden">
+            <button onclick="showPage('home'); toggleMobileMenu();">Beranda</button>
+            <button onclick="openChapter(1, 1); toggleMobileMenu();">Bab 1: Matriks</button>
+            <button onclick="openChapter(1, 2); toggleMobileMenu();">Bab 2: Transformasi Geometri</button>
+            <button onclick="openChapter(1, 3); toggleMobileMenu();">Bab 3: Barisan & Deret</button>
+            <button onclick="openChapter(2, 4); toggleMobileMenu();">Bab 4: Limit Fungsi Aljabar</button>
+            <button onclick="openChapter(2, 5); toggleMobileMenu();">Bab 5: Turunan Fungsi Aljabar</button>
+            <button onclick="openChapter(2, 6); toggleMobileMenu();">Bab 6: Statistika Lanjut</button>
+            <button onclick="showPage('about'); toggleMobileMenu();">About Me</button>
+            <button onclick="showPage('quiz'); toggleMobileMenu();" class="btn-quiz-mobile">Pusat Kuis & Ujian</button>
+            <button onclick="toggleDarkMode(); toggleMobileMenu();" class="btn-quiz-mobile">Ganti Mode Gelap / Terang</button>
+        </div>
+    </header>
+
+    <main id="mainContent">
+        <!-- 1. HALAMAN BERANDA -->
+        <div id="page-home" class="page-view">
+            <section class="hero-section">
+                <!-- Floating decorative math chips -->
+                <div class="hero-math-decor">
+                    <span class="math-chip chip-1">A⁻¹ = det⁻¹·adj</span>
+                    <span class="math-chip chip-2">lim x→a f(x)</span>
+                    <span class="math-chip chip-3">f'(x) = 2x</span>
+                    <span class="math-chip chip-4">Uₙ = a + (n-1)b</span>
+                    <span class="math-chip chip-5">∑ xᵢ / N</span>
+                </div>
+
+                <div class="hero-content">
+                    <div class="hero-logo-wrap">
+                        <img src="logo.svg" alt="" class="hero-logo" aria-hidden="true">
+                    </div>
+                    <span class="hero-badge">✨ Catatan Belajar & Simulasi Ujian Kelas XI</span>
+                    <h2>Pahami Matematika Kelas 11 <br><span class="hero-highlight">Mudah, Simple, dan Menyenangkan</span></h2>
+                    <p>Catatan belajar untuk siswa kelas XI SMK Kurikulum Merdeka yang mencakup materi semester 1 dan 2.</p>
+                    <div class="hero-buttons">
+                        <button onclick="openChapter(1, 1)" class="btn-primary">Mulai Belajar (Bab 1)</button>
+                        <button onclick="showPage('quiz')" class="btn-secondary">Mulai Simulasi Ujian</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="container-section">
+                <!-- BENTO QUICK STATS -->
+                <div class="bento-stats-grid">
+                    <div class="bento-stat-card">
+                        <div class="stat-icon">📚</div>
+                        <div class="stat-info">
+                            <span class="stat-label">Bab Diselesaikan</span>
+                            <h4 id="statCompletedChapters">0 / 6 Bab</h4>
+                        </div>
+                    </div>
+                    <div class="bento-stat-card">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-info">
+                            <span class="stat-label">Rata-rata Nilai Kuis</span>
+                            <h4 id="statAverageScore">0 / 100</h4>
+                        </div>
+                    </div>
+                    <div class="bento-stat-card bookmark-stat" id="bentoBookmarkCard">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-info">
+                            <span class="stat-label">Catatan Terakhir Disimpan</span>
+                            <h4 id="statBookmarkTitle">Belum ada</h4>
+                        </div>
+                        <button id="statBookmarkBtn" class="btn-stat-jump hidden" onclick="jumpToBookmark()">Lanjut &rarr;</button>
+                    </div>
+                    <div class="bento-stat-card">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-info">
+                            <span class="stat-label">Mode Ujian Nasional</span>
+                            <h4>10 Menit / 10 Soal</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-title">
+                    <h3>Daftar Materi Kurikulum Merdeka</h3>
+                    <p>Pantau progres belajarmu langsung dari kartu di bawah ini.</p>
+                </div>
+
+                <!-- Progress Bar Keseluruhan -->
+                <div class="overall-progress-card">
+                    <div class="progress-info">
+                        <span>Total Progres Penyelesaian Materi</span>
+                        <span id="overallProgressText">0%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div id="overallProgressBar" class="progress-bar-fill" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <div class="semester-grid" style="grid-template-columns: 1fr; max-width: 800px; margin: 0 auto;">
+                    <div class="card">
+                        <div class="card-header sem1">
+                            <img src="logo.svg" alt="" class="card-header-emblem" aria-hidden="true">
+                            <span class="badge-sem">Modul Pembelajaran Lengkap</span>
+                            <h4>Daftar Bab & Status Belajar</h4>
+                            <p>Tandai materi selesai dibaca untuk menaikkan persentase progresmu.</p>
+                        </div>
+                        <div class="card-body" id="homeChapterListContainer"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 2. HALAMAN DETAIL BAB -->
+        <div id="page-chapter" class="page-view hidden">
+            <div style="max-width: 1280px; margin: 0 auto; padding: 2.5rem 1rem;">
+                <div class="chapter-top-actions">
+                    <div class="breadcrumb">
+                        <button onclick="showPage('home')">Beranda</button>
+                        <span>/</span>
+                        <span id="breadcrumb-semester">Semester</span>
+                        <span>/</span>
+                        <span id="breadcrumb-chapter">Bab</span>
+                    </div>
+                    <div class="action-buttons-group">
+                        <button onclick="toggleReadStatus()" id="markReadBtn" class="btn-action-tool">✅ Tandai Selesai Dibaca</button>
+                        <button onclick="toggleBookmarkCurrentChapter()" id="bookmarkBtn" class="btn-action-tool">⭐ Simpan Bookmark</button>
+                        <button onclick="openWorksheetModal()" class="btn-action-tool">📝 Lembar Latihan PDF</button>
+                        <button onclick="window.print()" class="btn-action-tool">🖨️ Cetak / PDF</button>
+                    </div>
+                </div>
+
+                <div class="chapter-banner">
+                    <img src="logo.svg" alt="" class="chapter-banner-logo" aria-hidden="true">
+                    <span id="chapter-badge">Bab</span>
+                    <h2 id="chapter-title">Judul Bab</h2>
+                    <p id="chapter-desc">Deskripsi bab...</p>
+                </div>
+
+                <div class="tab-nav" role="tablist" aria-label="Navigasi materi bab">
+                    <button onclick="switchTab('pemahaman')" id="btn-tab-pemahaman" class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-pemahaman" tabindex="0">Pemahaman Konsep</button>
+                    <button onclick="switchTab('rumus')" id="btn-tab-rumus" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-rumus" tabindex="-1">Rumus & Sifat</button>
+                    <button onclick="switchTab('contoh')" id="btn-tab-contoh" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-contoh" tabindex="-1">Contoh Soal</button>
+                    <button onclick="switchTab('latihan')" id="btn-tab-latihan" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-latihan" tabindex="-1">Latihan Mandiri (Soal Acak)</button>
+                    <button onclick="switchTab('ringkasan')" id="btn-tab-ringkasan" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-ringkasan" tabindex="-1">Ringkasan & Glosarium</button>
+                </div>
+
+                <div id="tab-pemahaman" class="tab-content active" role="tabpanel" aria-labelledby="btn-tab-pemahaman" tabindex="0">
+                    <h3>Penjelasan Materi & Konsep Mendalam</h3>
+                    <div id="content-pemahaman" class="content-body"></div>
+                    <div id="interactive-graph-container" class="hidden"></div>
+                </div>
+
+                <div id="tab-rumus" class="tab-content" role="tabpanel" aria-labelledby="btn-tab-rumus" tabindex="0">
+                    <h3>Kumpulan Rumus Lengkap</h3>
+                    <div id="content-rumus" class="rumus-grid"></div>
+                    <div id="interactive-calc-container" class="hidden"></div>
+                </div>
+
+                <div id="tab-contoh" class="tab-content" role="tabpanel" aria-labelledby="btn-tab-contoh" tabindex="0">
+                    <h3>Contoh Soal & Pembahasan Terbimbing</h3>
+                    <div id="content-contoh" class="contoh-list"></div>
+                </div>
+
+                <div id="tab-latihan" class="tab-content" role="tabpanel" aria-labelledby="btn-tab-latihan" tabindex="0">
+                    <h3>Latihan Soal Interaktif (Soal Berubah Setiap Dibuka)</h3>
+                    <div id="content-latihan"></div>
+                </div>
+
+                <div id="tab-ringkasan" class="tab-content" role="tabpanel" aria-labelledby="btn-tab-ringkasan" tabindex="0">
+                    <h3>Ringkasan Cepat & Glosarium Istilah</h3>
+                    <div id="content-ringkasan" class="content-body"></div>
+                </div>
+
+                <div class="chapter-navigation-footer">
+                    <button id="prevChapterBtn" onclick="navigateChapter(-1)" class="btn-secondary">&larr; Bab Sebelumnya</button>
+                    <button id="nextChapterBtn" onclick="navigateChapter(1)" class="btn-primary">Bab Berikutnya &rarr;</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. HALAMAN PUSAT KUIS & SIMULASI UJIAN -->
+        <div id="page-quiz" class="page-view hidden">
+            <div style="max-width: 56rem; margin: 0 auto; padding: 2.5rem 1rem;">
+                <div id="quizHubMain" class="quiz-hub-card">
+                    <div class="quiz-hub-header">
+                        <img src="logo.svg" alt="" class="page-emblem" aria-hidden="true">
+                        <span class="hub-badge">Pusat Latihan & Simulasi Ujian</span>
+                        <h2>Evaluasi Belajar & Highscore</h2>
+                        <p>Soal kuis di setiap bab akan terus diacak agar latihan semakin menantang!</p>
+                    </div>
+
+                    <div class="exam-simulation-banner">
+                        <div>
+                            <h4>Simulasi Ujian Nasional / Sekolah</h4>
+                            <p>Kerjakan 10 soal campuran dari semua bab dengan batas waktu 10 menit.</p>
+                        </div>
+                        <button onclick="startExamSimulation()" class="btn-primary">Mulai Ujian Sekarang</button>
+                    </div>
+
+                    <div class="quiz-grid" id="quizHubGrid"></div>
+                </div>
+
+                <div id="examSimulationContainer" class="quiz-hub-card hidden">
+                    <div class="exam-header-sticky">
+                        <div>
+                            <h3>Simulasi Ujian Matematika Kelas XI</h3>
+                            <span id="examAnsweredCount" class="exam-answered">Terjawab: 0 / 10</span>
+                        </div>
+                        <div id="examTimerDisplay" class="exam-timer">Waktu: 10:00</div>
+                    </div>
+                    <div id="examQuestionsWrapper" style="margin-top: 1.5rem;" aria-live="polite"></div>
+                    <button onclick="submitExamSimulation()" class="btn-submit-quiz" style="margin-top: 2rem;">Selesai & Kumpulkan Ujian</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. HALAMAN ABOUT ME -->
+        <div id="page-about" class="page-view hidden">
+            <div style="max-width: 56rem; margin: 0 auto; padding: 2.5rem 1rem;">
+                <div class="quiz-hub-card">
+                    <div class="quiz-hub-header">
+                        <img src="logo.svg" alt="" class="page-emblem" aria-hidden="true">
+                        <span class="hub-badge">Tentang Website & Pengembang</span>
+                        <h2>About Me</h2>
+                        <p>Catatan belajar mandiri Matematika Kelas XI SMK Kurikulum Merdeka.</p>
+                    </div>
+
+                    <div class="about-grid">
+                        <div class="about-card">
+                            <h3>🎯 Tujuan Website</h3>
+                            <p>Menyediakan rangkuman konsep, kumpulan rumus terformat KaTeX, contoh soal terarah, kalkulator & simulasi grafik interaktif, lembar kerja siswa PDF, serta kuis acak dan simulasi ujian berwaktu dalam satu tempat.</p>
+                        </div>
+
+                        <div class="about-card">
+                            <h3>🛠️ Teknologi & Fitur</h3>
+                            <ul>
+                                <li><strong>Offline & PWA:</strong> Dapat diinstal dan diakses tanpa koneksi internet via Service Worker.</li>
+                                <li><strong>KaTeX Rendering:</strong> Notasi matematika, matriks, pecahan, dan limit tampil rapi layaknya buku teks resmi.</li>
+                                <li><strong>Penyimpanan Lokal:</strong> Menjaga progres, nilai terbaik, bookmark, dan draft ujian di browser (<code>localStorage</code>).</li>
+                                <li><strong>Aksesibilitas & Tema:</strong> Kontras tinggi, navigasi keyboard lengkap, dan mode gelap otomatis.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="about-card data-card">
+                        <h3>💾 Kelola Data Belajar</h3>
+                        <p>Progres, nilai, dan bookmark tersimpan lokal di browser ini. Kamu bisa mencadangkan data atau memulai ulang kapan saja.</p>
+                        <div class="data-actions">
+                            <button type="button" class="btn-data" onclick="exportLearningData()">⬇️ Export Data</button>
+                            <button type="button" class="btn-data" onclick="importLearningData()">⬆️ Import Data</button>
+                            <button type="button" class="btn-data danger" onclick="resetProgressData()">🔄 Reset Progres</button>
+                            <button type="button" class="btn-data danger" onclick="resetScoreData()">🧹 Reset Nilai</button>
+                            <button type="button" class="btn-data danger" onclick="resetAllData()">🗑️ Hapus Semua Data</button>
+                        </div>
+                        <input type="file" id="importDataInput" accept="application/json,.json" class="hidden" onchange="handleImportFile(event)">
+                        <h4 class="data-subtitle">📜 Riwayat Simulasi Ujian</h4>
+                        <div id="examHistoryList" class="exam-history-list" aria-live="polite">
+                            <p class="empty-note">Belum ada riwayat ujian.</p>
+                        </div>
+                    </div>
+
+                    <div class="about-card" style="margin-top: 1.5rem;">
+                        <h3>👤 Profil Pengembang & Masukan</h3>
+                        <p>Dikembangkan sebagai sarana belajar mandiri siswa kelas XI SMK/SMA dalam mempersiapkan asesmen sekolah maupun ujian nasional.</p>
+                        <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1rem; align-items:center;">
+                            <a href="mailto:belajarmatematikaxi@gmail.com?subject=Masukan%20Website%20Matematika%20Kelas%20XI" class="btn-secondary" style="text-decoration:none; display:inline-flex; align-items:center; gap:0.4rem; padding:0.6rem 1rem;">
+                                <span>✉️ Kirim Masukan / Pertanyaan</span>
+                            </a>
+                            <span class="badge-sem" style="margin:0;">Versi 2.1 (PWA Offline)</span>
+                        </div>
+                    </div>
+
+                    <div class="about-note-box">
+                        <strong>🔒 Catatan Privasi & Keamanan:</strong> Seluruh data belajar Anda (progres bab, jawaban kuis, riwayat nilai) 100% tersimpan lokal di perangkat dan tidak dikirimkan ke server mana pun. Bebas pelacak dan aman digunakan kapan saja.
+                    </div>
+
+                    <div style="margin-top: 1.5rem; text-align: center;">
+                        <button onclick="showPage('home')" class="btn-primary">&larr; Kembali ke Beranda</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <img src="logo.svg" alt="Logo Matematika Kelas XI" class="footer-logo">
+                    <div>
+                        <h3>Matematika Kelas XI</h3>
+                        <p>Catatan belajar, kumpulan rumus, dan simulasi ujian dalam satu tempat.</p>
+                    </div>
+                </div>
+                <nav class="footer-links" aria-label="Navigasi footer">
+                    <button onclick="showPage('home')">Beranda</button>
+                    <button onclick="showPage('quiz')">Pusat Kuis</button>
+                    <button onclick="showPage('about')">About Me</button>
+                </nav>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Catatan Belajar Matematika Kelas XI Kurikulum Merdeka.</p>
+                <span class="footer-tagline">Belajar mandiri, raih hasil terbaik.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL GENERATOR LEMBAR LATIHAN (WORKSHEET PDF) -->
+    <div id="worksheetModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="worksheetModalTitle">
+        <div class="modal-card worksheet-modal-card">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <span class="q-badge">PDF Worksheet</span>
+                    <h3 id="worksheetModalTitle">Generator Lembar Latihan Siswa</h3>
+                </div>
+                <button type="button" class="btn-close-modal" onclick="closeWorksheetModal()" aria-label="Tutup jendela">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="worksheet-controls">
+                    <div class="control-field">
+                        <label for="wsChapterSelect">Pilih Bab:</label>
+                        <select id="wsChapterSelect" onchange="generateWorksheetPreview()">
+                            <option value="1">Bab 1: Matriks</option>
+                            <option value="2">Bab 2: Transformasi Geometri</option>
+                            <option value="3">Bab 3: Barisan dan Deret</option>
+                            <option value="4">Bab 4: Limit Fungsi Aljabar</option>
+                            <option value="5">Bab 5: Turunan Fungsi Aljabar</option>
+                            <option value="6">Bab 6: Statistika Lanjut</option>
+                            <option value="all">Semua Bab (Campuran / Ujian)</option>
+                        </select>
+                    </div>
+                    <div class="control-field">
+                        <label for="wsQuestionCount">Jumlah Soal:</label>
+                        <select id="wsQuestionCount" onchange="generateWorksheetPreview()">
+                            <option value="5">5 Soal</option>
+                            <option value="10" selected>10 Soal</option>
+                        </select>
+                    </div>
+                    <div class="control-field checkbox-field">
+                        <label>
+                            <input type="checkbox" id="wsShowAnswers" onchange="generateWorksheetPreview()">
+                            <span>Sertakan Kunci Jawaban & Pembahasan di Akhir</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="worksheet-preview-container">
+                    <div id="worksheetPrintArea" class="worksheet-paper">
+                        <!-- Konten lembar kerja dibuat otomatis oleh script.js -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" onclick="generateWorksheetPreview(true)">🔄 Acak Ulang Soal</button>
+                <button type="button" class="btn-primary" onclick="printWorksheet()">🖨️ Cetak / Simpan ke PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Tombol Kembali ke Atas -->
+    <button id="backToTopBtn" class="back-to-top hidden" onclick="scrollToTop()" title="Kembali ke atas" aria-label="Kembali ke atas">↑</button>
+
+    <!-- Celebration Confetti Canvas -->
+    <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+
+    <script src="vendor/katex/katex.min.js"></script>
+    <script src="vendor/katex/contrib/auto-render.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
